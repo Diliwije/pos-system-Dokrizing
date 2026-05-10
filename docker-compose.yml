@@ -4,7 +4,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - MONGO_URI=mongodb+srv://dilshanwijerathna426_db_user:d7cZp9k4VPPAucUa@pos-devops.4z0ljwd.mongodb.net/pos-system-devops?retryWrites=true&w=majority&appName=pos-devops
+      - MONGO_URI=mongodb+srv://dilshanwijerathna426_db_use#######
 
     networks:
       - app-network
