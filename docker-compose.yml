@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./devops-pos-system
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb+srv://dilshanwijerathna426_db_user:d7cZp9k4VPPAucUa@pos-devops.4z0ljwd.mongodb.net/pos-system-devops?retryWrites=true&w=majority&appName=pos-devops
+
+    networks:
+      - app-network
+    volumes:
+      - ./devops-pos-system:/app
+      - /app/node_modules
+
+  frontend:
+    build: ./pos-system-client
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
